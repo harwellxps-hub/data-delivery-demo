@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pick a peak: example HarwellXPS reports (simulated demonstration data)</title>
+<meta name="description" content="Four complete example HarwellXPS analysis reports built on simulated demonstration data: a sputter depth profile, angle-resolved XPS, a correlation and phase model, and REELS with the carbon Auger D-parameter.">
+<style>
+:root{--cyan:#23F9FF;--blue:#175FFF;--ink:#000;--paper:#fff;--rule:#d9dde5;--soft:#f4f6fa;--muted:#454b57}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* ---- hero: the page is a spectrum, each peak is a report */
+.hero{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--cyan);overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:6px}
+.bar img{height:38px;width:38px;border-radius:8px}
+.brand{font-weight:700;font-size:20px}.brand span{color:var(--cyan)}
+.flag{margin-left:auto;background:var(--cyan);color:var(--ink);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.kick{color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:34px 0 6px}
+h1{font-size:clamp(44px,8vw,92px);line-height:.98;margin:0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--cyan)}
+.lede{font-size:clamp(17px,2vw,20px);max-width:54ch;margin:18px 0 0;color:#e8ebf2}
+.spec{display:block;width:100%;height:auto;margin:10px 0 0}
+.spec .axis{stroke:#3a4150;stroke-width:1}
+.spec .tick{fill:#8d96a8;font-size:13px}
+.spec .trace{fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:var(--len,4000);stroke-dashoffset:var(--len,4000);animation:draw 2.2s .15s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pk .fill{opacity:.16;transition:opacity .2s}
+.pk .lab{fill:var(--paper);font-weight:700;font-size:21px;text-anchor:middle;transition:fill .2s}
+.pk .num{fill:var(--cyan);font-weight:700;font-size:14px;letter-spacing:.14em;text-anchor:middle}
+.pk .go{fill:#b9c1d1;font-size:14px;text-anchor:middle;transition:fill .2s}
+.pk .stem{stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:3 5;opacity:.55}
+.pk .hit{fill:transparent;cursor:pointer}
+.pk:hover .fill,.pk:focus-visible .fill{opacity:.95}
+.pk:hover .lab,.pk:focus-visible .lab,.pk:hover .go,.pk:focus-visible .go{fill:var(--cyan)}
+.pk:focus-visible{outline:none}.pk:focus-visible .hit{stroke:var(--cyan);stroke-width:2;stroke-dasharray:6 6}
+.hint{color:#8d96a8;font-size:13.5px;margin:2px 0 26px}
+/* ---- list */
+main{padding:44px 0 56px}
+h2{font-size:28px;margin:0 0 6px}
+.note{border-left:4px solid var(--cyan);background:var(--soft);padding:14px 18px;max-width:80ch;margin:14px 0 30px}
+.note b{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.card{position:relative;border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:168px 1fr;background:var(--paper);transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover,.card:focus-within{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(23,95,255,.55);border-color:var(--blue)}
+.card .shot{background:var(--soft);border-right:1px solid var(--rule);overflow:hidden}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.n{font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+.card h3{font-size:20px;line-height:1.2;margin:0}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card p{margin:0;font-size:15px}.card .cav{color:var(--muted);font-size:13.5px}
+.open{margin-top:auto;padding-top:6px;color:var(--blue);font-weight:700;font-size:15px}
+.what{margin-top:42px;border-top:1px solid var(--rule);padding-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 30px}
+.what h2{grid-column:1/-1;font-size:18px}.what div{font-size:15px}.what b{display:block}
+footer{background:var(--ink);color:var(--paper);font-size:14px;padding:18px 0}footer a{color:var(--cyan)}
+@media (max-width:640px){.flag{margin-left:0}.card{grid-template-columns:1fr}.card .shot{height:150px;border-right:0;border-bottom:1px solid var(--rule)}.pk .lab{font-size:30px}.pk .go,.pk .num,.spec .tick{display:none}}
+@media (prefers-reduced-motion:reduce){.spec .trace{animation:none;stroke-dashoffset:0}.card{transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<div class="bar"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABQCAYAAADm4nCVAAAaQ0lEQVR42u1debAdVZn/fd/pu7w9GQeEkI1FxCQzQwxRdIpSoXR0CoGSynMKtdgCwRFQEXADkhSLW6njLkuUsgpnfBFwRHDAGQgu40KCKCQGBUKS9/IIYF6St92lz/fNH33ufX379nZflPlD+9Wt+/revt2nz3fO79t+32kCgIW/1bncKzeqz++gKg4HQFBABYAA0NAr8lnLMYJgix5j088BcedJ2UfMvob3o+/uf43+PuZdM87RbE/4Mxs5Pt+mIHkejLtKFf74rm/TGM0b1pcVK/ID08cny1iks+I6IuY98ZgkQcV1aoygVNKvm6vzsq6dV5gSaU/0lXcjgEuAVOUXxvLpXKjKJ8wcPtmOoa4KBQUHNQ6myD5i9olaL5Drxe4V/YxizptwXZD7KO57ntmnxn5cG6Pt4Iw2x33eyaZQmUadi3xy3chNtPgpfwxs+uGDoKDYkZk1erNmymxmk2TMgqTRm9DO3FCkMSPbpkCRuO+lQzEQVFUOMBHPgYBBTpYx0qWopCMjDAQQp8yCTmZTdBZw5HhuH+lEye1q3gOyRzMhoW0cmZVxs407EgBBwQSa64EJJE6PhE+K1v+JAKV2PGs5liMjobFPCfvhG5Dk8xK7kZd0XdcxGvd93ODRmO84okzjfhcWHmLOQx0pZAAEjm0sJ4zUFCxumSlJDUfCCIp2eNYxneyHMJ6SdE9owGTOJg61jw9RHwAzAmiZ+gkdT5yimDjHMUmwEnetOGhC2yhUp7na4SEBEgnZxgB1qoTjBm7OzWuDGY0IQWOgSBOmddK0T5rSyDHlZ9RWK8woABP4K/AT4C0MbXFtjEKIRq6bst+E5LCwxf1vZzEDcpuKnUJR0jGcbjq2zKb27xUGCsiEqkzAc3ZPmqKPQlHaiObITOGUWZrUb3kFQGknTcBX4kPwDZBh51MuaBLuBYnRNUp8MfeAAEgszCS0lSgnnFAG7PKhQZHXNr0Y8VaRtitKjU53hKZ8dD/Jagofo/EKOWJ9We6FkUn8YPRc79sAcNRt9hzu4dNlAhYczI0mwmiM8DVhn0P2fdiy0mSL71ChiGMVE2XYzehgtFL6eYhyKm038qkEUl9eJMElUCWoEoPXiI8XqORmAnfQPp7FPSRZRbOAIm7DxQ4ggThDcR4qFLV/JlQEw+plw+fRCDaCsRG8ezXtUbGXUREMSoCiJF2DdF2QC5aydGWqAJBi92d1Sl6bnNN9gzxKnhSWe+HZKfn28Lu8/8Ba9TBIFoNksVa9PRd437EV3MG98KCw4Hy4nujZxg2ilPPNdhZwbGMaTkleez0LQjqBmXjBCZXBWsWw1vlyrNWo7yxYq8x9uNxWZJhKDqE5h7JNgODUwGCSj5E0KziPADgeFynvKGq/CdsCB/ktnLjvBB5IyL9kz7n0RywFYT3NCGA9CZaChgdpH4HXONNCc0NRlvWXxxzPc2yiAKJYGJEuZUEHt+gDCwDcB0NFJ3vKhe/xjSVY7oMnVfn6yNmFe/GQg57o5qBo5AK6T6vyNe6DgUSgCLMwPZP0GXeokCmHJxwb2MpjTkZMRPUBmcYGWDmReniFTkJA4GZQTWMCdDoDRTpjxgmVYWRa/tBj9l0N1XTjbh0soFzrx9XFCZxGXTheKxAwmCRkzkau2bTINGRSztynuuMoNegX9sQpJXinaZ4wEvRBnDXDERfdA3gARnw8rHWcunMFrbbGXgFAwVCQ5oai5llNkKFQtaufPOuwcWwEgSg53kikWAp6YZAmBFgNgoBnvGRkKcr2vhAqgKgAgs7AaW7FnpTsiTNDZ23XExQeFIxx1PGencvojTuX00PYrIXhFcUfS1X+nfthoGRzBbRmAm+W+2DEl88Mn1X8cSL0JEDR6AX0E6nJZ7gPxumjdOG3RUwVVAKr4nlVjFLZDVbO8OCzgpKcNANi3HdCZIol4alCUURRLf4AAHhCi1gBC1ViU/2YVHAQxRnnNNN/UAh3w5NJeax/MV+HITV4YwchrnWwGFLTPfX0WpmUx6gMr8UqyrBmAoePIL5sIMaSShGvslY+RyUHxpQS70KGEo7cK+dSkByT1Zr5jgAoM0oQ+caSJ7SIbbAuTsnPrujeCd9+ivvAgEgO60FRgCpQI+ILty2jGrARqdATB0WroE+9//iqsH+hqtSCAEUMFLXnBpQMWH3s96rjV+/5GP1x7CN0YK/lD0tddlPBoX0ORd4GRTFmKacmH/JYQMFvjUzC8gAvmSL7XgyShbqGqnKN9/6bHZc/UBc37ffE5E1Dkdexbtfb6NEAegY7CPA2hSABFJUeRV3XcU8MFCEVbrneO+A1TrcI8Miw6y+hWN8gKeiHZL1Dx+5X1RSqSEviOymBHfBklDyoKsa0hGU7F2Mv1oGwDgQiu2iznsVduFsOwjaCyTHntdwFI1Py012n8RuwEYRVkI5Gf0vqWwkbwVgFPWoDNlERp+gULADTRjNpfRcqgKUqd4rwlV5lyrfF8no2fIFWIM6sSCcFJHGKItwizkoPpgagwp8ZkNah3IOXYVyuB5E2Oh9DanaeRN+zU3I/98EAsDGBOaUCjPiY8olXg0iwCpra+S4YlwpFW6EgEkX1IrUyRR6MMyzTLBnWGsBFPptItkqpexsX+AKtO7Ol05hZktXFjWholkmW13xkGBmH5TKfP/9xXdnofKwKblgKfKX4qMKEFPLMbwVFWPVxxZ7T6EkMqQGRpHY+USCgNCGsJ8GQmj2ry0/C1ytQgAUHAJkFRVqDMHM3DPq07gYNZbApuAMhUEgdUN6AWhLNJMQsoCKMgXy22TFEAlUzfCI9oT6+ygNtikzBMFpHRbpxL1S5IbTYLRCOzr/Tv3L+nf6VIFIMqUk8fisUa5XV1O5Ti2rDcIhYegqCDziGFDvSgro/hkmk3XAGGSFOEVNDADmjhkkKheIU8gSsGeBTFm7HOYFCVtMImEkZN8gkRpsBs+C8BIXlbvRwFTeBSLAxwddWZQySPeoefQVK5gYqmBvn3aXHO/s/PuzVjB2VPsFldENDTKjGVQyIe+BxDzw3Qxv9QOS84Fg2RVIgLucs4Fw0vzwRv9bZQlqFkuKmYzbvG2g64OtAw8ton4q9lrpBzlRtOC5GJiFcxLsX/lj/EYMOvtqVKkGVibCBPZTIQ5GB26DKWIp2nTCkBoNkj/xG7RQu8TlSgYDcaHazjz0AhAmpyJdsFZ8HYT8VmrMiO0HVQdAv+j2nutE5cwMxkmWtQkw/FkrX3A87LOeGTti1467b7bj8ikKmYROKDEhVPjvT+aEO3QSDQbIL7rVXm16colWxWoM1fTjlqLtxNQbJYlMIKqCEVVAMqSFjPtuEntbwgKqBhfrn7LnUXD56GV1hgbOVUGv6JUnxfc7gmHJKFo7DMyCFqJSpdJJHCMs4hDz5wOLfVV7Z8AmCcMGg1aL9UEv6MPCQjVZgTS+/dv7hODeYBe6Wh4YM3kT+ovuqy1Gi9TIFC2IGgWUalgtYv2hjdTneRH7zOkNgEMn8uj3f9PJKrbiccTjD5oHVl+f3HObdd9wXtHTcF7S093J6EHU7QgWnBfIMzrQMYEregI6tqOYiqmoKKTaJfGuDeI49IN/f+XfmzAYcNN4XPGK/5fXye2QMFhTY5g18FivPqeFlw/djP5YGt7FkCcz4iPyCi7xcJoIIq2uLUAksFfy6v46TtzUipluh847BXCrKEwx+udScOtUZOxyAwMBSvf7m4TXFhwHgiK/UVjIVHkYNZdcmSqTEJ9USZBGG3XGcSD3pgAeUKH3jzNIePmPRdn1rUyGvgkKVbLn6cVuRA1RsSaCw+hDTy0dyTa7BepLjeuFhkOzBEVlv+nm5TsMn0+LFs1bgm14sP2hkPQbJHtcLD+tJUJBrTQ8foT6EOAK5gdVGBBSUzMajbvY/Ou/rehVR4XtE6HLnp059pU7y63RsVTW1+iVvlUrSZzYYnVqVrZ7HK556BeruGwaRXbhFrza9+JTscx6qOrAKqkl8K/yakVPoN/MfrL3BGPOg1lidJU+R9ikAISMkNT51+B308LwhPZENfok6PBedIk0qwGCAi8H/UgG0FsqDxPVNuEomL2U/psCDgeSEdEfkJSTqEdYKLPfz0rqP9zUVstMJUt39JTsuT1J3iEgYuFjKZS6y4IbjfqH9TIVbYZghbky2z7hAXRIzQW47ZkgHmHEDF1GEBN9ETOnW4JyFyjR8mYYPG1LUCfF8Qk4Sc0b/BTMAyK4Di8O9pLhQVPrW5QxEDljlZbtPwCjWgbAUhEGyC7bU327K3vd1PBQncqNaBD5BHiPDK7XiclNp5UdBTIqkLptJ+B+g8NQ2u7tRChWO50gobZN/9MYVfcTpgwwE4SyNnYevQ8gYBQaEOpR7eK4RuaEZJ3IKefeKwj12EvdxfyhOhKYTVKAir9QatM15Qqw3HsSkCnwSgAIAotbsnXIXOBCJqEu0aG4+U4fhmaxoMscylJOUSkqWJ5NjapxZWsS5i5/U17bGiZTIq16ldVTaGA0EaDXiuWa9gsCgxNyPUBdI6/JDFLEc4BOlLvdSVyu3NLGDk9gUnJNNEdN/HFO0EZ8By8teQ+INUBDxZEZdPtcMGxAJFLzr1eVt6uPL3A9ucc44FIHMSzFE+2+IoOSBxZf9NUydP/Iv9JuR8+i36vF54mMfCg2bKMPzz8Ps4JwWZaIAZsORzMNKNs3EzesXv9O+OxonAuNGmcAIlWCaIzKLyk4ppl9rGxQGgHKlq/rigcDDVpr3ShwglQqxs8FyhhAOGYqQJAAkswTyhCmi2EmIlL4ySCtQkLlx0Q6dE44T7VxO+6H2GupqjRPl5Y9mdATDQkwZR/g9i69ZsRkebob33Ha5lko8T33n2EXSk4nMuaRS2LxQxGE/IDbqiPRyzzzlqIGtQVqPnM+H5QEYexCf3rmEPgxVE9YJCzfLz7iLT9YJZxW5rEC0iHy2pbDwAK1hO1RAhk/QSsx9yYx5CgFFfJv8pbDR9kWuk8xa7LQwOi5sXQCp4kAbx9SAZQLCHi5f9KS+qiVORCRU4iuccUhhCyWR6gFk15+FPtM6hAo4gQp8QqyydudVyAGYGJ8jb9FHXP0ZsnRAp1ZRPE4KFaEA9ksBpyrjCe4JrSYRdKtSGWX4+DSIFBtnzNKdf08/lyq+FZO4iYei+AK+cJttWLETgbUOcZ3PkeyYUBkKxhNq+FQF9lMhiAblYUB3BEWUp4QgRwQwZpQJ94BgcOWuo+hRgr+evNBoDiVuuAenH72tfnpTIW8N4kTi4RqZwhha40S5OKZRhcw9MI4VES6z4ibmI0I0MyCov370AnpU1V5JJVCYaDyrCkrEW0X5BBATnk60kRWW58KzB+XuHUfShiWqxR2LC9+VKdxvYhwtiEKVP7Noh5YBKNYFcaLh5TSi1t7Eva1FF5k1ajM3GVg9BpBpud9W5IHGfstAaCUhW+qGkWl5YOTCwneXDGlx9GJvg52Wu7gHHgCbk9iFHPyjnALIgiJEHJ0yWKZkLzx+L1TpsAYPiGtXSV1qZEIjmsFaIctz+ASq2MtmEjeBTij2my/JuGyjbmeWIifeBoNFqSCqhNW7zzBvHT7T/JOQvcRBo8Y4i+rSQ1Uu+FcCwGGHQaBKPvG/Sk32NipwsnwDyuErEM1GAMjkxQuVQVqT9+04gvYC4IeJfKiaZxaWHtc6vspzwC1EVwbLJISM+dhRv9f5gU8AwkbQU8dTFSRXkQk6NHdY2JUyaR3Dw/9MG1Zs1sKKm7UwsuUnG6SGUUebl2j9GfeCYeVrw+8uPY4hNQ+/iXxsBD9/Ee21vrwPxQgUIYMVl+bMcqcVrRn0OxUHPZO4fce8wp14SD1Qk0wrWKvsz+HrZRKjXG5RrgQfSt2Y49XlxgbDuamQX124z07JPS18ouyCDlILpSLPWfgDPWbLSVTfsobq817zumOogAENRUfDArPTMooiX4+1yljlZpwj+z63pnCnVnF7owSKKDuLSDnqETpd4yMJ94W7wTKJZ+Vv8UGoMjaFKgpc8G14Du2DtddRb6hOveEhT8ByCe9ZuD2UkHeJGy7yVVrDNAoRhZxcNEcQKBn0aREbFzxQP2PBD/VMg8IQeehx5wgLQKkLJMrXDg/SPixto8EL1ip7Hj4oFTxL5Rh+aFaYIoHCmOyIJRKiokkFBUAWZRiZxlt2zKEfNR2r1h82Vd/infi56cZKe6AlCWO5C8ZOyi93vopfH+YTucTNJ0wfPtKSuGl3/KIpUXUWTHCMD+h06D7EXbcMI1N4ZDfwuoCNBw3KNWLYFbfqm00BD2gFFqJGlbJX7Epx3jqbAXHJGyLf9MNgWr7oOt9r73xXf7LRRR0NLhO/qZAbo8TIFKzp59cu3GbPb3a+c9K8OWOflEnscuFjSTLrojNBqxCddq9apIY4+D2LRVU9XIpBOD5SDB2yUXdwEf1IqvJF7oUByM+MmEaTN9SpH5AGRQqhLnh2Un43NcAfzSwhcnCkQDeI43CctAJlQ9cv3KlznUkKAPTMsX9zQMV+vBknis9UCQjW6QppKHkQmAy4JUI6E/FVkJDW/J7Yjo/WHaiygj8qU/K7Zt1BJ1mwiAk7ewHMLJhhYe3qUaKpZjIxicu5CrpoTOcw45vEKMZwa1jrEO7nI3kK17hKyIBPpMq7Xm3ukAn5aTD6Qv5EML+UymDuDpwux7zLrsoHQMxFLvE3F92tcxqOYCLZdyNodA1NKfOFgFhwEFZNpakjIYTDsxVAgOiWyzDq801PDxT/N2L1tG+bYEAkNCWfN/1YJFOwjREZqU9mGYegIJfOf6q6rNH5jfowy/ZDYmEjcSKhbpAKfq1V/2w7bd+pFlupa6aiJdFyYrDWYLmbF4mVz2E9SSu5Kx6K9qymn6vPN3Fv4D3kXmOI41gRHfc+LJdgpCaPzCnyP25pqJXk0W9AZI/eUz/b9HrflYPwVZqLzMRFMS33wMhB+a9nl5q3NflE7jyLNtvbuJ8vlLFm+hxgjOt05cRdb+jaAQAL/qe6lEvFX2kNXU4BUsYymz6V4dlJ/+yRVYW7mtdMqTtYMQZ+jvEz8rBSp2B1xqDIvXggz6LzFQZQi4qCL9xCVHfsmvjOd1Xti/bqEVTir2gtCDVQeuYpSNz08lsXb9czm52/LoAHBV8rU7KPnGNERRAsXtz1hq4dS4a0uGKzFg4fKP5eajhIhRBQRSOmiOQL6lAqeF85+j/15VjlkkQpdQdb1lC9bnChCirwXO4jT8XRoShhBSx7MCq45pkSPe6gR1IUF4FIDcmXuYtfLjX4jfRk888tPUbhzwiqAoHik4se2lHGupk40a6TaBRWb6BesAKidVgqY+HCX+q7tg1SbctJVH+hjvO4C4drHb7zorUlKxHdB0h9+KaEI+o1+XLTIUyrO1ir3vMX0OPq22sbJVCURwGHdUNHEOSgx9Zl0zMFPrXJ78mAnsVjelFhDm6xL7rRl5feWAd4LmBfsOueXeKtb5qlAC3ZCm+iKltMLy/TcRdks4BU5QFSGBT4NDjbv0mwikveRKHCB6gX8Pfbi0dWebemQhGUMATGKsi8W+VBU+I3yjisztAsk9dHdf/nF4A2C6cnUK+seLqr6ymocuLodxUsx03qfLHy30To0yoDKgywNhc81TYm3YwQAAUL1PKEFZw6/EoaadZ9DZJd8Gt9iynhmzolgIBUmEilH2BVK+OqrFAhCGsb5sfqHiEoCwfXPCgWbx45m4ab1ThJELueZMHteqxYPAqLXtRBGp5jNplP1YEAxHKJjdRw8dMlujXe223f5qt24QC6yj584bHWKT2WfVm2c7VSO+CZnoGpnUdTpWX0gfRlP9W+gTKY+wORjQdFeOirwIg3RnmugTEAc2fe+bm5WjkMHg5ieniQpjN/3/CSb9GLvC7cIuPwofA0B7ErlwBUYE0ZxtbknmdK5oy8nf9n39JG5ku9NYRws/2+V+a3p0JRaNZxDugRLoCsxQv1Il/inBTtuKMO9ZVkjfwpzt3JNZM258B5hi+RurxIJRBFveQYCylPRkzIgMnay3YT7XGeaWdLVTeqGQ/l9ec8d6fXTLKKGsun+XwpimBwdpiCs6CHi/BsXe54uuR9J9Pb/UvfXBh9zyX0HangDu6BRxph+VFeT1gh5IFEZbgyNbF8T3//WDNE/NcteXPO2/ylmKMH8Rgp5rdU5uTWAQwJeAS8Zs/AwB9doO2vnZ8HitzyaVb9S+CBKAWK4meAwprA4brl6aJZc5xq6akZl+YvZ9t4CL8dhYf3U3Xe1+0tpo8vkrGIVWSTPGENFqpQXzY/XTIr/zqkD32bd4s+woyTpNq+0IeXqIAZm46t188CeUVS/08DPTbyr418biPHZu0nfG6TftfB9ayNSS3Vclzfn9lXeMy+X7OCTQBOaq4837A/NRmCQKVZPY+gM/cghcSauxQ2aXmYFOcnzzHqjqGUa8UdExdf0hqg1ZmYVPgevKSMl1ah2umjadK2pBqrJAGk1ORqSr1a6mO10h4OlHCMZrGxbesxCTXE3CiKitJYvBQHjFyM8U+zNWogQ0s4koaWqKTQVA49z4UEUEbrko8SOibmM0LomTPh64beW5bHjB4bYmOrtKRhZ1ZFb1gxJjTq2d0T0L6KfDPo3boqu/eSaaK4NTYRs0Zp9CFACC2nD7SuLQokPuUitvMiS9c3r52ygGDzPHFP5kh4wFHbkvsxS+Y31ih96QQQd6OK9MeFIL5zmzepSH3GQdtncc84kJjzRwcCUtqJWeyH2sGq8P/s2jauIXkL4Tqg+WUuGh6XkcpBKacctWKUthh5UlE7xGdi2U4FBAXLLzUc5Xl0FZB/xa40Lj5wSI9SobyP+so6rxv7VARgsJ2V5DqIgjy3PNdL2flZz2DJsZJ7npmRWTrUyeroCU/YSx1E0ZWGDVihUJbr+JlC4W6x9AGwVJoLVf9/QVEWhuZcuSrv6i6pFfeH+vCiJAaGgaIoFfjywdGLC3f/H35T8/Fcp/7bAAAAAElFTkSuQmCC" alt=""><div class="brand">Harwell<span>XPS</span></div><div class="flag">Simulated demonstration data</div></div>
+<p class="kick">Example reports</p>
+<h1>Pick a <em>peak</em>.</h1>
+<p class="lede">Four complete HarwellXPS reports, each one opened from a peak in this spectrum. Explore the findings, the spectra behind them and the record of how the data were handled.</p>
+<svg class="spec" viewBox="0 0 1000 400" role="group" aria-label="A drawn spectrum with four peaks. Each peak is a link to an example report.">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23F9FF"/><stop offset="1" stop-color="#175FFF"/></linearGradient></defs>
+  <line class="axis" x1="20" y1="352" x2="980" y2="352"/>
+  <text class="tick" x="20" y="374">higher binding energy</text><text class="tick" x="980" y="374" text-anchor="end">lower binding energy</text>
+  <a class="pk" href="depth-profile.html" data-x="150" data-h="160" data-w="20"><path class="fill" fill="url(#g)"/><line class="stem" x1="150" x2="150" y1="64" y2="96"/><text class="num" x="150" y="22">01</text><text class="lab" x="150" y="48">Depth profile</text><text class="go" x="150" y="394">layers through a film</text><rect class="hit" x="40" y="0" width="220" height="400"/></a>
+  <a class="pk" href="arxps.html" data-x="390" data-h="118" data-w="15"><path class="fill" fill="url(#g)"/><line class="stem" x1="390" x2="390" y1="64" y2="150"/><text class="num" x="390" y="22">02</text><text class="lab" x="390" y="48">ARXPS</text><text class="go" x="390" y="394">oxide thickness</text><rect class="hit" x="280" y="0" width="220" height="400"/></a>
+  <a class="pk" href="correlation.html" data-x="620" data-h="182" data-w="24"><path class="fill" fill="url(#g)"/><line class="stem" x1="620" x2="620" y1="64" y2="78"/><text class="num" x="620" y="22">03</text><text class="lab" x="620" y="48">Correlation</text><text class="go" x="620" y="394">which signals go together</text><rect class="hit" x="510" y="0" width="220" height="400"/></a>
+  <a class="pk" href="reels-dparameter.html" data-x="850" data-h="138" data-w="17"><path class="fill" fill="url(#g)"/><line class="stem" x1="850" x2="850" y1="64" y2="140"/><text class="num" x="850" y="22">04</text><text class="lab" x="850" y="48">REELS + D</text><text class="go" x="850" y="394">how graphitic is a carbon</text><rect class="hit" x="740" y="0" width="220" height="400"/></a>
+  <path class="trace" id="trace"/>
+</svg>
+<p class="hint">The spectrum above is a drawing, not data. The four reports are listed below as well.</p>
+</div></div>
+<main><div class="wrap">
+<h2>The four reports</h2>
+<div class="note"><b>Simulated demonstration data</b>Every spectrum in these examples was computed from a stated model. Nothing was measured and no user project is shown. The calibration record, the X-ray warm-up, the sample bar and the charge reference are simulated too. The reports were produced by HarwellXPS Data Delivery through its normal import, analysis, review and issue steps.</div>
+<div class="grid">
+<article class="card"><div class="shot"><img src="img/depth-profile.png" alt="" loading="lazy"></div><div class="body"><span class="n">01 &middot; Sputter depth profile</span><h3><a href="depth-profile.html">Layers through a TiO&#8322; / SiO&#8322; / Si film</a></h3><p>Composition against etch time and depth through 30 nm of titanium dioxide on 20 nm of silicon dioxide on silicon, over 25 etch cycles.</p><p class="cav">The depth scale uses the etch rate the model was built with, and the model leaves out ion-beam reduction of Ti(IV).</p><span class="open">Open the report &rarr;</span></div></article>
+<article class="card"><div class="shot"><img src="img/arxps-analysis.png" alt="" loading="lazy"></div><div class="body"><span class="n">02 &middot; Angle-resolved XPS</span><h3><a href="arxps.html">Thickness of the oxide on a silicon wafer</a></h3><p>Si 2p at six take-off angles for a model wafer carrying 2.0 nm of oxide, with the thickness at each angle and one fitted over all six.</p><p class="cav">The spectra come from the same overlayer model as the fit, so the agreement shows consistent steps, not accuracy on a real wafer.</p><span class="open">Open the report &rarr;</span></div></article>
+<article class="card"><div class="shot"><img src="img/correlation-phases.png" alt="" loading="lazy"></div><div class="body"><span class="n">03 &middot; Correlation and phase model</span><h3><a href="correlation.html">Which signals belong together through a layered film</a></h3><p>Six signals over 25 etch levels ranked by how closely they rise and fall together, and every level fitted as a mixture of TiO&#8322;, SiO&#8322;, Si and surface carbon.</p><p class="cav">The four phases were typed in by an analyst who knew the model, and the variables are window areas, not fitted peaks.</p><span class="open">Open the report &rarr;</span></div></article>
+<article class="card"><div class="shot"><img src="img/reels-loss.png" alt="" loading="lazy"></div><div class="body"><span class="n">04 &middot; REELS and Auger D-parameter</span><h3><a href="reels-dparameter.html">How graphitic are three carbon films</a></h3><p>The D-parameter from the carbon KLL Auger line beside the &pi; to &sigma;+&pi; plasmon ratio from electron energy-loss spectra, for three model films.</p><p class="cav">The line shapes are simple curves chosen to exercise the two analyses. Both measures were typed into one simulation, so their agreement is not a cross-check.</p><span class="open">Open the report &rarr;</span></div></article>
+</div>
+<section class="what"><h2>In each report</h2>
+<div><b>Results</b>Each research question with its answer and the evidence for it.</div>
+<div><b>My data</b>Every spectrum, to view, compare and download.</div>
+<div><b>Audit trail</b>How the data were measured, calibrated, processed and reviewed.</div>
+<div><b>Data explorer</b>Pick any set of spectra and export it.</div>
+</section>
+</div></main>
+<footer><div class="wrap">HarwellXPS &middot; EPSRC National Facility for XPS &middot; <a href="https://www.harwellxps.uk">www.harwellxps.uk</a></div></footer>
+<script>
+(function(){
+  var pk=[].slice.call(document.querySelectorAll('.pk')).map(function(a){return {a:a,x:+a.dataset.x,h:+a.dataset.h,w:+a.dataset.w};});
+  var base=336;
+  function y(x){                                   // peaks on a background that steps up towards higher binding energy (the left)
+    var v=0,i,p;
+    for(i=0;i<pk.length;i++){p=pk[i];var d=(x-p.x)/p.w;v+=p.h*Math.exp(-0.5*d*d)+p.h*0.07*(1-Math.tanh((x-p.x)/(1.6*p.w)));}
+    v+=1.6*Math.sin(x*0.9)+1.1*Math.sin(x*2.3+1)+0.8*Math.sin(x*5.1+2);   // a little texture so it reads as a spectrum
+    return base-v;
+  }
+  var d='',x;
+  for(x=20;x<=980;x+=2){d+=(x===20?'M':'L')+x+' '+y(x).toFixed(1);}
+  var t=document.getElementById('trace');t.setAttribute('d',d);
+  try{t.style.setProperty('--len',Math.ceil(t.getTotalLength()));}catch(e){}
+  pk.forEach(function(p){
+    var a=p.x-3.2*p.w,b=p.x+3.2*p.w,s='M'+a+' 352',q;
+    for(q=a;q<=b;q+=2){s+='L'+q.toFixed(0)+' '+y(q).toFixed(1);}
+    p.a.querySelector('.fill').setAttribute('d',s+'L'+b+' 352Z');
+    var top=y(p.x),st=p.a.querySelector('.stem');st.setAttribute('y2',Math.max(70,top-10).toFixed(0));
+  });
+})();
+</script>
+</body></html>
